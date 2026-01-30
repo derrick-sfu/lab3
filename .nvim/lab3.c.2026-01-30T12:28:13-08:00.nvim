@@ -1,0 +1,91 @@
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void initialize(){}
+
+void get_input(){}
+
+void print_and_free(char** vector, size_t count, char*lineptr){
+   for (int i = 0; i < count; i++) {
+    printf("%s\n", vector[i]);
+  }
+
+  for (int i = 0; i < count; i++) {
+    free(vector[i]);
+  }
+  free(lineptr);
+  free(vector);
+  
+}
+
+struct StringCluster{
+
+
+};
+
+int main(void) {
+
+  // getline parameters
+  char *lineptr;
+  size_t length = 0;
+  ssize_t read;
+  //current 
+  size_t count = 0;
+  size_t capacity = 5;
+
+  char **vector = malloc(capacity * sizeof(char *));
+
+  if (!vector) {
+    perror("malloc failed");
+    return 1;
+  }
+
+  // get input string
+
+  while ((read = getline(&lineptr, &length, stdin)) != 1) {
+
+    printf("Enter input: ");
+    if (read > 0 && lineptr[read - 1] == '\n') {
+      lineptr[read - 1] = '\0';
+      read--;
+    }
+
+    if (strcmp(lineptr, "print") == 0) {
+      break;
+    }
+
+    if (count == capacity) {
+      capacity *= 2;
+      char **tmp = realloc(vector, capacity * sizeof(char *));
+      if (!tmp) {
+        perror("realoc failed");
+        break;
+      }
+      vector = tmp;
+    }
+    vector[count] = malloc((read + 1) * sizeof(char));
+    if (!vector[count]) {
+      perror("malloc");
+      break;
+    }
+    strcpy(vector[count], lineptr);
+    count++;
+  }
+//print and free
+ 
+  print_and_free(vector, count ,lineptr);
+/*
+  for (int i = 0; i < count; i++) {
+    printf("%s\n", vector[i]);
+  }
+
+  for (int i = 0; i < count; i++) {
+    free(vector[i]);
+  }
+  free(lineptr);
+  free(vector);
+ */
+  return 0;
+}

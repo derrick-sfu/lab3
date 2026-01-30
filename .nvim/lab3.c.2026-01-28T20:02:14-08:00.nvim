@@ -1,0 +1,40 @@
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+
+  // getline parameters
+  char *lineptr;
+  size_t length = 0;
+  ssize_t read;
+
+  //get input string
+  
+  char *saveptr;
+
+  printf("Enter input: ");
+  read = getline(&lineptr, &length, stdin);
+  char *token = strtok_r(lineptr, "\n", &saveptr);
+  do{
+    if(strcmp(token, "print") == 0) break; else continue;
+    printf("Enter input: "); 
+    read = getline(&lineptr, &length, stdin);
+    token = strtok_r(NULL, "\n", &saveptr); 
+
+  }while(strcmp(token, "print") != 0);
+
+
+  //for a token chop it by " "
+  /*
+  char *savePtr;
+  char myStr[] = "This is a test for \n delemin.";
+  char *myptr = strtok_r(myStr, " ", &savePtr);
+  while (myptr != NULL) {
+    printf("%s\n", myptr);
+    myptr = strtok_r(NULL, " ", &savePtr);
+  }
+  */
+  return 0;
+}

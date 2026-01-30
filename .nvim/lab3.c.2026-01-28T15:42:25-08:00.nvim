@@ -1,0 +1,12 @@
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+
+int main(void){
+
+  char *lineptr;
+  size_t *n;
+
+  char* test = getline(*lineptr, n, stdin);
+
+  return 0;
+}

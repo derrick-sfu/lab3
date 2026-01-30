@@ -1,0 +1,17 @@
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+
+  char *lineptr;
+  size_t length = 0;
+  ssize_t read;
+
+  do {
+    printf("Enter input: ");
+    read = getline(&lineptr, &length, stdin);
+    printf("%s \n", lineptr);
+  } while (read);
+  return 0;
+}

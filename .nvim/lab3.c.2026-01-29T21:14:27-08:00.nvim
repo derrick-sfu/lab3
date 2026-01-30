@@ -1,0 +1,50 @@
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+
+  // getline parameters
+  char *lineptr;
+  size_t length = 0;
+  ssize_t read;
+  size_t count = 0;
+  size_t capacity = 5;
+ 
+  char **dynamicArr = malloc(capacity * sizeof(char*));
+
+  if(!dynamicArr){
+    perror("malloc failed");
+    return 1;
+  }
+
+  // get input string
+
+  printf("Enter input: ");
+  while((read = getline(&lineptr, &length, stdin))!=1){
+      
+      if(read > 0 && lineptr[read-1] == '\n'){
+      lineptr[read -1 ] = '\0';
+      read--;
+      }
+      
+      if(strcmp(lineptr, "print") == 0){
+      break;
+      }
+
+      if(count == capacity){
+        capacity *=2;
+        char **tmp = realloc(dynamicArr, capacity * sizeof(char*));
+        if(!temp){
+          perror("realoc failed");
+          break;
+        }
+        dynamicArr = tmp;
+      }
+      
+
+  }
+
+  return 0;
+}

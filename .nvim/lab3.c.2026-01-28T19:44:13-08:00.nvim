@@ -1,0 +1,23 @@
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+
+int main(void) {
+
+  //getline parameters
+  char *lineptr;
+  size_t length = 0;
+  ssize_t read;
+  //dynamic allocation of array space.
+  
+  char *savePtr;
+  char myStr[] = "This is a test for \n delemin.";
+  char *myptr = strtok_r(myStr, " ", &savePtr);
+  while(myptr != NULL){
+    printf("%s\n", myptr);
+    myptr = strtok_r(NULL, " ", &savePtr);
+  }
+  return 0;
+}
